@@ -1,0 +1,37 @@
+using UnityEngine;
+
+public class AbilitySuperclass : MonoBehaviour
+{
+    protected AbilityManager abilityManagerScript;
+
+    void Awake()
+    {
+        GameObject abilityManager = GameObject.FindGameObjectWithTag("Ability Manager");
+        abilityManagerScript = abilityManager.GetComponent<AbilityManager>();
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // !other.isTrigger makes collision work even if the ability has a trigger collider and the player has a physical collider
+        if (other.gameObject.CompareTag("Player") && !other.isTrigger)
+        {
+            ApplyAbilityEffect();
+
+            Destroy(gameObject);
+        }
+    }
+
+    protected virtual void ApplyAbilityEffect() { }
+}

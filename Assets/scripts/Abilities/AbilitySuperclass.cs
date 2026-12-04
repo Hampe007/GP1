@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class AbilitySuperclass : MonoBehaviour
 {
+    protected GameObject affectedPlayer; // The player that picked up the ability
+
     protected AbilityManager abilityManagerScript;
 
     void Awake()
@@ -27,6 +29,8 @@ public class AbilitySuperclass : MonoBehaviour
         // !other.isTrigger makes collision work even if the ability has a trigger collider and the player has a physical collider
         if (other.gameObject.CompareTag("Player") && !other.isTrigger)
         {
+            affectedPlayer = other.gameObject;
+
             ApplyAbilityEffect();
 
             Destroy(gameObject);

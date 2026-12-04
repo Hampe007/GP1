@@ -1,15 +1,14 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Obstacles : MonoBehaviour
 {
     [SerializeField] private float invisibilityDuration = 1f;
     [SerializeField] private float invisibilityTimer = 2f;
     [SerializeField] private float pushBackStrength = 10f;
-    [SerializeField] private MeshRenderer playerMesh;
-    [SerializeField] private Collider playerCollider;
-    [SerializeField] private GameObject player;
-
+    [SerializeField] private MeshRenderer playerMesh; 
+    private GameObject player;
     [SerializeField] private float blinkInterval = 0.15f;
     private float _blinkTimer;
 
@@ -18,10 +17,7 @@ public class Obstacles : MonoBehaviour
     private bool _isInvisible;
     private bool _isVisible = true;
 
-    private void Start()
-    {
-        _movement = player.GetComponent<PlayerMovement>();
-    }
+  
     
     private void Update()
     {
@@ -48,13 +44,22 @@ public class Obstacles : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject == player)
-        {
-            _movement.pushBackSpeed = pushBackStrength;
+        PlayerMovement movement = collision.gameObject.GetComponent<PlayerMovement>();
 
-            StartImmunity();
-            //gameObject.GetComponent<Collider>().enabled = false;
+       if (movement == null)
+        {
+            return;
         }
+  
+        _movement = movement;
+        player = movement.gameObject;
+        playerMesh = player.GetComponentInChildren<MeshRenderer>();
+
+        Rigidbody body = player.GetComponent<Rigidbody>();
+        
+        body.AddForce(Vector3.left * (body.linearVelocity.x + pushBackStrength) * body.mass, ForceMode.Impulse);
+        StartImmunity();
+
     }
 
     // Start immunity while invisible

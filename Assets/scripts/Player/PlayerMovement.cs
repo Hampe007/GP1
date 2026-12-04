@@ -26,32 +26,12 @@ public class PlayerMovement : MonoBehaviour
     {
         flyAction = GetComponent<PlayerInput>().actions.FindAction("Player/Fly", true); 
     }
-
-    private void OnEnable()
-    {
-        flyAction?.Enable();
-    }
-
-    private void OnDisable()
-    {
-        flyAction?.Disable();
-    }
-
-    private void OnDestroy()
-    {
-        flyAction?.Dispose();
-    }
     
     private void FixedUpdate()
     {
         Vector3 velocity = body.linearVelocity;
-        velocity.x = moveSpeed + boost.GetSpeedBonus();
-
-        if (pushBackSpeed > 0f)
-        {
-            velocity.x = -pushBackSpeed;
-            pushBackSpeed = Mathf.MoveTowards(pushBackSpeed, 0f, knockbackRecovery * Time.fixedDeltaTime);
-        }
+        velocity.x = Mathf.MoveTowards(velocity.x, moveSpeed + boost.GetSpeedBonus(),
+            knockbackRecovery * Time.fixedDeltaTime);
         
         if (flyAction.IsPressed())
         {

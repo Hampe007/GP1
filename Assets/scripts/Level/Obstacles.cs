@@ -6,7 +6,7 @@ public class Obstacles : MonoBehaviour
 {
     [SerializeField] private float invisibilityDuration = 1f;
     [SerializeField] private float invisibilityTimer = 2f;
-    [SerializeField] private float pushBackStrength = 10f;
+    [SerializeField] private float pushBackStrength = 45;
     [SerializeField] private MeshRenderer playerMesh; 
     private GameObject player;
     [SerializeField] private float blinkInterval = 0.15f;

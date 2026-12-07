@@ -4,12 +4,11 @@ public class AbilitySuperclass : MonoBehaviour
 {
     protected GameObject affectedPlayer; // The player that picked up the ability
 
-    protected AbilityManager abilityManagerScript;
-
+    protected PlayerUnphased playerUnphasedScript;
+    
     void Awake()
     {
-        GameObject abilityManager = GameObject.FindGameObjectWithTag("Ability Manager");
-        abilityManagerScript = abilityManager.GetComponent<AbilityManager>();
+
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

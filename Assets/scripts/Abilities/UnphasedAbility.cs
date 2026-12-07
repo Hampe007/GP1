@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class UnphasedAbility : AbilitySuperclass
 {
     protected override void ApplyAbilityEffect()
     {
-        abilityManagerScript.ActivateUnphasedAbility(affectedPlayer);
+        playerUnphasedScript = affectedPlayer.GetComponent<PlayerUnphased>();
+        playerUnphasedScript.Activate();
+
     }
 }

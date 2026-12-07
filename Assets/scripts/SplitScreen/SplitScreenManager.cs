@@ -21,6 +21,10 @@ public class SplitScreenManager : MonoBehaviour
     
     [Header("Individual cameras")]
     [SerializeField] private Vector3 individualOffset = new Vector3(0f, 38f, -75f);
+
+    [Header("Progress UI")]
+    [SerializeField] private RectTransform progressBarGroup;
+    [SerializeField] private float sharedBarOffsetY = -40f;
     
     private bool _isSplit;
     
@@ -121,5 +125,16 @@ public class SplitScreenManager : MonoBehaviour
         {
             player2Camera.enabled = split;
         }
+        
+        if (progressBarGroup != null)
+        {
+            Vector2 anchor = split ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 1f); // Split: anchor to the screen center. Shared: anchor to the top center.
+            
+            progressBarGroup.anchorMin = anchor;
+            progressBarGroup.anchorMax = anchor;
+            
+            progressBarGroup.anchoredPosition = new Vector2(0f, split ? 0f : sharedBarOffsetY); // Split: no vertical offset. Shared: offset from the top.
+        }
+        
     }
 }

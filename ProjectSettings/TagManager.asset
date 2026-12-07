@@ -17,9 +17,9 @@ TagManager:
   - UI
   - Ground
   - Obstacle
-  - Player1
-  - Player2
+  - Player
   - 
+  - UnphasedLayer
   - 
   - 
   - 

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8128653829102751686}
   - component: {fileID: 4534130503493300250}
   - component: {fileID: 1672389403314299502}
+  - component: {fileID: 4936444373975769091}
   m_Layer: 8
   m_Name: Player 1
   m_TagString: Player
@@ -148,6 +149,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10, y: 4.5, z: 14.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4936444373975769091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2361712218228748139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d73b55fc8732c41b680971d4e8839b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUnphased
+  playerRenderer: {fileID: 5016368149060881940}
+  transparentMaterial: {fileID: 2100000, guid: a4d405e5056816c43983d5b55fcaa597, type: 2}
+  duration: 5
 --- !u!1001 &2769190379163629771
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -210,5 +226,10 @@ PrefabInstance:
 --- !u!4 &2442246803086073632 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 60429518f7fc215449e2d23ea00764cc, type: 3}
+  m_PrefabInstance: {fileID: 2769190379163629771}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5016368149060881940 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7202271454713460447, guid: 60429518f7fc215449e2d23ea00764cc, type: 3}
   m_PrefabInstance: {fileID: 2769190379163629771}
   m_PrefabAsset: {fileID: 0}

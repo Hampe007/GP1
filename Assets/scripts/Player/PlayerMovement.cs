@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -17,7 +18,6 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody body;
     private InputAction flyAction;
     private PlayerBoost boost;
-    public float pushBackSpeed;
  
     
     private void Awake()
@@ -52,6 +52,14 @@ public class PlayerMovement : MonoBehaviour
         body.AddForce(Physics.gravity * (gravityMultiplier - 1f), ForceMode.Acceleration);
     }
 
+    public void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            
+        }
+    }
+
     public void Sabotage()
     {
         if (sabotageRoutine != null) 
@@ -69,5 +77,7 @@ public class PlayerMovement : MonoBehaviour
 
         speedMultiplier = 1f;
         jumppMultiplier = 1f;
+        
+        
     }
 }

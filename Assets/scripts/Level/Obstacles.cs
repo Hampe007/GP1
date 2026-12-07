@@ -7,7 +7,7 @@ public class Obstacles : MonoBehaviour
     [SerializeField] private float invisibilityDuration = 1f;
     [SerializeField] private float invisibilityTimer = 2f;
     [SerializeField] private float pushBackStrength = 45;
-    [SerializeField] private MeshRenderer playerMesh; 
+    private MeshRenderer playerMesh; 
     private GameObject player;
     [SerializeField] private float blinkInterval = 0.15f;
     private float _blinkTimer;
@@ -45,6 +45,7 @@ public class Obstacles : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         PlayerMovement movement = collision.gameObject.GetComponent<PlayerMovement>();
+        
 
        if (movement == null)
         {
@@ -59,6 +60,8 @@ public class Obstacles : MonoBehaviour
         
         body.AddForce(Vector3.left * (body.linearVelocity.x + pushBackStrength) * body.mass, ForceMode.Impulse);
         StartImmunity();
+        
+        
 
     }
 

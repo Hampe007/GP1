@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Min(1f)] private float gravityMultiplier = 6f;
     [SerializeField, Min(1f)] private float knockbackRecovery = 60f;
     [SerializeField] private float collisionBounceBack = 10f;
-    private float groundCheckDistance = 5f;
+    private float groundCheckDistance = 2.5f;
 
     private Collider collider;
 
@@ -25,7 +25,12 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody body;
     private InputAction flyAction;
     private PlayerBoost boost;
- 
+    
+    
+    [SerializeField, Min(0f)]
+    private float obstacleHitCooldown = 1f; 
+    
+    private float nextObstacleHitTime;
     
     private void Awake()
     {
@@ -50,6 +55,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 velocity = body.linearVelocity;
         velocity.x = Mathf.MoveTowards(velocity.x, (moveSpeed + boost.GetSpeedBonus()) * speedMultiplier, knockbackRecovery * Time.fixedDeltaTime);
         
+        animator.SetBool("isFlight", flyAction.IsPressed());
         if (flyAction.IsPressed())
         {
             velocity.y = flySpeed * jumpMultiplier;
@@ -73,6 +79,20 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
+        Obstacles obstacle = collision.collider.GetComponentInParent<Obstacles>();
+
+        if (obstacle != null)
+        {
+            if (Time.time >= nextObstacleHitTime)
+            {
+                // Block additional hits immediately, including this physics step.
+                nextObstacleHitTime = Time.time + obstacleHitCooldown;
+                obstacle.ApplyHit(this);
+            }
+
+            return;
+        }
+        
         if (!collision.gameObject.CompareTag("Player")) // Checks whether the other object, aka the other player, had the tag "Player" assigned to it
         {
             return; 
@@ -90,10 +110,9 @@ public class PlayerMovement : MonoBehaviour
             body.AddForce(pushDirection * collisionBounceBack, ForceMode.Impulse);
             
         }
-        
-        body.AddForce(pushDirection * collisionBounceBack, ForceMode.Impulse);
     }
 
+    
     public void Sabotage()
     {
         if (sabotageRoutine != null)

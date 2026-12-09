@@ -236,7 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57ff67235268cf349bdbf8d724c6739a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  sceneName: HCS_Playground_v1 1
+  sceneName: Demo
   mainMenu: {fileID: 704596122}
   resolutionDropDown: {fileID: 760781299}
 --- !u!1 &316920506

@@ -36437,6 +36437,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4703745171201231396}
   - component: {fileID: -2999795500956786232}
+  - component: {fileID: 5510196334387560389}
   - component: {fileID: -6558537459133731539}
   - component: {fileID: 7517070292581878176}
   - component: {fileID: 5655021549640596506}
@@ -36493,6 +36494,20 @@ MonoBehaviour:
   collisionBounceBack: 10
   obstacleHitCooldown: 1
   cooldownTime: 1
+--- !u!114 &5510196334387560389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3230550168020325261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d73b55fc8732c41b680971d4e8839b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUnphased
+  transparentMaterial: {fileID: 2100000, guid: a4d405e5056816c43983d5b55fcaa597, type: 2}
+  duration: 5
 --- !u!114 &-6558537459133731539
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -13,6 +13,8 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject settingsButton;
     [SerializeField] private GameObject playerButton; 
     [SerializeField] Canvas playerCountMenu;
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private UnityEngine.UI.Slider loadingBar;
     private List<Resolution> resolutions = new List<Resolution>();
 
     void Start()
@@ -78,9 +80,28 @@ public class MenuManager : MonoBehaviour
     
    public void StartGame()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        if (loadingPanel.activeSelf)
+        {
+            return;
+        }
+
+        StartCoroutine(LoadGame());
     } 
-   
+
+    private System.Collections.IEnumerator LoadGame()
+    {
+        loadingBar.value = 0f;
+        loadingPanel.SetActive(true);
+        yield return null; // Let the black panel appear before loading.
+
+        var load = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+
+        while (!load.isDone)
+        {
+            loadingBar.value = load.progress;
+            yield return null;
+        }
+    }
 
     public void Settings()
     {

@@ -45,13 +45,18 @@ public class SplitScreenManager : MonoBehaviour
         player2Camera.rect = new Rect(0f, 0f, 1f, 0.5f);
 
         sharedCamera.transform.localPosition = GetSharedPosition();
-        SetSplit(false);
-        UpdateSplitVisuals(0f);
+        
+        SetSplit(ControllerAssignmentManager.Instance?.SelectedPlayerCount == 2);
+        _splitBlend = isSplit ? 1f : 0f;
+        UpdateSplitVisuals(_splitBlend);
+        
+        //SetSplit(false);
+        //UpdateSplitVisuals(0f);
     }
 
     private void LateUpdate()
     {
-        CheckSplitDistance();
+        //CheckSplitDistance();
         
         float blend = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
 

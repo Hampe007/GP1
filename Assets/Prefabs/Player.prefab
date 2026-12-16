@@ -36436,7 +36436,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4703745171201231396}
-  - component: {fileID: -2999795500956786232}
+  - component: {fileID: 9105151510616843481}
   - component: {fileID: -6558537459133731539}
   - component: {fileID: 7517070292581878176}
   - component: {fileID: 3307839827246869421}
@@ -36475,7 +36475,7 @@ Transform:
   - {fileID: 2569659822842876821}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!114 &-2999795500956786232
+--- !u!114 &9105151510616843481
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -36484,12 +36484,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3230550168020325261}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f07c82dd1424b294a8cfe3f5978ae18b, type: 3}
+  m_Script: {fileID: 11500000, guid: dbe47216e60af444188ed4bde37185ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 30
-  flySpeed: 45
-  gravityMultiplier: 25
+  flySpeed: 25
+  gravityMultiplier: 6
   knockbackRecovery: 60
   collisionBounceBack: 10
   obstacleHitCooldown: 1
@@ -36503,10 +36503,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3230550168020325261}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b0027318a0c4394d91804347397847c, type: 3}
+  m_Script: {fileID: 11500000, guid: 135b6230c669bac43a0814ea539a0224, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBoost
-  boostSpeed: 25
+  boostSpeed: 10
   boostDuration: 0.5
   cooldown: 5
 --- !u!114 &7517070292581878176
@@ -37757,7 +37757,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 4d815135e3d76e9478cc866d909a1c98, type: 3}
+  m_Actions: {fileID: -944628639613478452, guid: d24c8901f41ca274698556db92933291, type: 3}
   m_NotificationBehavior: 0
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:

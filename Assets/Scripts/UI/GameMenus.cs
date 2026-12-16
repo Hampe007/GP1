@@ -18,15 +18,23 @@ public class GameMenus : MonoBehaviour
     [SerializeField] private GameObject settingsMenuFirstButton;
 
     [SerializeField] private GameObject pauseMenuButton;
-
+    
+    [SerializeField] private GameObject progressBarGroup;
 
     [SerializeField] string mainMenuScene = "MainMenu";
     
+    [SerializeField] private GameObject introCutscene;
     [SerializeField] private GameObject winCutscene;
+    
+    [SerializeField] private CanvasGroup gameLoaderFade;
+    private bool revealingRace;
     
     private bool paused = false;
     private bool gameOver = false;
 
+    private GameObject activeIntro;
+    private bool introPlaying;
+    
     void Awake()
     {
         pauseAction = inputActions.FindAction("UI_test/Pause", true).Clone();
@@ -40,12 +48,27 @@ public class GameMenus : MonoBehaviour
         pauseMenu.SetActive(false);
         winMenu.SetActive(false);
         pauseSettings.SetActive(false);
+
+        PlayIntro();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!pauseAction.WasPressedThisFrame() || gameOver)
+        if (revealingRace)
+        {
+            gameLoaderFade.alpha = Mathf.MoveTowards( gameLoaderFade.alpha, 0f, Time.unscaledDeltaTime / 0.35f);
+
+            if (gameLoaderFade.alpha <= 0f)
+            {
+                gameLoaderFade.gameObject.SetActive(false);
+                revealingRace = false;
+            }
+
+            return;
+        }
+        
+        if (!pauseAction.WasPressedThisFrame() || gameOver || introPlaying)
         {
             return;
         }
@@ -81,10 +104,27 @@ public class GameMenus : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(pauseMenuButton);
     }
 
+    private void PlayIntro()
+    {
+        introPlaying = true;
+        Time.timeScale = 0f;
+
+        activeIntro = Instantiate(introCutscene, transform.position, transform.rotation);
+
+        VideoPlayer video = activeIntro.GetComponentInChildren<VideoPlayer>();
+        video.loopPointReached += OnIntroFinished;
+        video.errorReceived += (_, message) =>
+        {
+            Debug.LogWarning(message);
+            OnIntroFinished(video);
+        };
+    }
+    
     public void GameOver(GameObject winningPlayer)
     {
         gameOver = true;
         pauseMenu.SetActive(false);
+        progressBarGroup.SetActive(false);
         
         GameObject cutscene = Instantiate(winCutscene, transform.position, transform.rotation);
         cutscene.GetComponentInChildren<VideoPlayer>().loopPointReached += EndReached;
@@ -104,6 +144,20 @@ public class GameMenus : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    private void OnIntroFinished(VideoPlayer video)
+    {
+        video.loopPointReached -= OnIntroFinished;
+
+        gameLoaderFade.alpha = 1f;
+        Destroy(activeIntro);
+
+        introPlaying = false;
+        revealingRace = true;
+        Time.timeScale = 1f;
+
+        Debug.Log($"Intro finished. Race time scale: {Time.timeScale}");
+    }
+    
     void EndReached(VideoPlayer vp)
     {
         winMenu.SetActive(true);
